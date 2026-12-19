@@ -1,0 +1,5 @@
+target/
+bench/
+*.pdf
+*.jpg
+research/*-sizes-raw.json

@@ -1,0 +1,292 @@
+/* npdf (NostrPDF) — GTK4 GtkCssProvider Stylesheet (G2)
+ * Matches docs/design/gui-spec.md design tokens (Light default + .npdf-dark override).
+ * Uses native GTK4 @define-color declarations for broad GTK 4.10–4.16 compatibility.
+ */
+
+/* ===== Light Theme Tokens (Default) ===== */
+@define-color npdf_bg               #E8EBF0;
+@define-color npdf_surface          #F5F6F8;
+@define-color npdf_surface_elevated #FFFFFF;
+@define-color npdf_page_canvas      #FFFFFF;
+@define-color npdf_page_border      #D0D5DE;
+@define-color npdf_border_subtle    #D8DCE3;
+@define-color npdf_text_primary     #111318;
+@define-color npdf_text_secondary   #4A5263;
+@define-color npdf_text_muted       #6B7486;
+@define-color npdf_accent           #5B3CE6;
+@define-color npdf_toc_bg           #F5F6F8;
+@define-color npdf_toc_hover        #E9ECF2;
+@define-color npdf_toc_active       #ECE9FE;
+@define-color npdf_placeholder_bg   #F7F8FA;
+@define-color npdf_placeholder_bd   #BFC6D2;
+@define-color npdf_danger           #B42318;
+
+/* ===== Dark Theme Tokens (.npdf-dark on GtkApplicationWindow) ===== */
+@define-color npdf_dark_bg               #0D1015;
+@define-color npdf_dark_surface          #161922;
+@define-color npdf_dark_page_canvas      #14171E;
+@define-color npdf_dark_page_border      #2B3140;
+@define-color npdf_dark_border_subtle    #252B38;
+@define-color npdf_dark_text_primary     #F5F6F8;
+@define-color npdf_dark_text_secondary   #9AA3B5;
+@define-color npdf_dark_text_muted       #7B8497;
+@define-color npdf_dark_accent           #7C5CFF;
+@define-color npdf_dark_toc_bg           #13161E;
+@define-color npdf_dark_toc_hover        #1E232F;
+@define-color npdf_dark_danger           #F97066;
+
+/* ===== Window & Viewport ===== */
+window.npdf-window {
+  background-color: @npdf_bg;
+  color: @npdf_text_primary;
+}
+
+window.npdf-window.npdf-dark {
+  background-color: @npdf_dark_bg;
+  color: @npdf_dark_text_primary;
+}
+
+.npdf-canvas {
+  background-color: @npdf_bg;
+  padding: 18px 24px;
+}
+
+.npdf-dark .npdf-canvas {
+  background-color: @npdf_dark_bg;
+}
+
+/* ===== Page Container & Placeholder ===== */
+.npdf-page-stack {
+  border-spacing: 12px;
+}
+
+.npdf-page-frame {
+  background-color: @npdf_page_canvas;
+  border: 1px solid @npdf_page_border;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px alpha(#111318, 0.08);
+  margin-bottom: 12px;
+}
+
+.npdf-dark .npdf-page-frame {
+  background-color: @npdf_dark_page_canvas;
+  border-color: @npdf_dark_page_border;
+  box-shadow: 0 6px 20px alpha(#000000, 0.45);
+}
+
+.npdf-page-placeholder {
+  background-color: @npdf_placeholder_bg;
+  border: 1px dashed @npdf_placeholder_bd;
+  border-radius: 2px;
+  color: @npdf_text_muted;
+  font-family: monospace;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.npdf-dark .npdf-page-placeholder {
+  background-color: @npdf_dark_page_canvas;
+  border-color: @npdf_dark_page_border;
+  color: @npdf_dark_text_muted;
+}
+
+/* ===== TOC Sidebar (270 px) ===== */
+.npdf-toc-sidebar {
+  min-width: 270px;
+  background-color: @npdf_toc_bg;
+  border-right: 1px solid @npdf_border_subtle;
+}
+
+.npdf-dark .npdf-toc-sidebar {
+  background-color: @npdf_dark_toc_bg;
+  border-right-color: @npdf_dark_border_subtle;
+}
+
+.npdf-toc-header {
+  padding: 8px 14px;
+  border-bottom: 1px solid @npdf_border_subtle;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: @npdf_text_secondary;
+}
+
+.npdf-dark .npdf-toc-header {
+  border-bottom-color: @npdf_dark_border_subtle;
+  color: @npdf_dark_text_secondary;
+}
+
+.npdf-toc-list {
+  background: transparent;
+  padding: 6px;
+}
+
+.npdf-toc-row {
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  color: @npdf_text_primary;
+  font-size: 12.5px;
+}
+
+.npdf-toc-row.depth-1 { padding-left: 22px; }
+.npdf-toc-row.depth-2 { padding-left: 36px; font-size: 12px; color: @npdf_text_secondary; }
+.npdf-toc-row.depth-3 { padding-left: 48px; font-size: 12px; color: @npdf_text_secondary; }
+
+.npdf-toc-row:hover {
+  background-color: @npdf_toc_hover;
+}
+
+.npdf-toc-row:selected,
+.npdf-toc-row.is-active {
+  background-color: @npdf_toc_active;
+  color: @npdf_text_primary;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 @npdf_accent;
+}
+
+.npdf-toc-row:focus-visible {
+  outline: 2px solid @npdf_accent;
+  outline-offset: -2px;
+}
+
+.npdf-dark .npdf-toc-row {
+  color: @npdf_dark_text_primary;
+}
+
+.npdf-dark .npdf-toc-row.depth-2,
+.npdf-dark .npdf-toc-row.depth-3 {
+  color: @npdf_dark_text_secondary;
+}
+
+.npdf-dark .npdf-toc-row:hover {
+  background-color: @npdf_dark_toc_hover;
+}
+
+.npdf-dark .npdf-toc-row:selected,
+.npdf-dark .npdf-toc-row.is-active {
+  background-color: alpha(@npdf_dark_accent, 0.18);
+  color: @npdf_dark_text_primary;
+  box-shadow: inset 3px 0 0 @npdf_dark_accent;
+}
+
+.npdf-dark .npdf-toc-row:focus-visible {
+  outline: 2px solid @npdf_dark_accent;
+  outline-offset: -2px;
+}
+
+.npdf-toc-page-num {
+  font-family: monospace;
+  font-size: 11px;
+  color: @npdf_text_muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.npdf-dark .npdf-toc-page-num {
+  color: @npdf_dark_text_muted;
+}
+
+/* ===== Transient HUD & Link Preview Pills ===== */
+.npdf-hud-pill,
+.npdf-url-pill {
+  background-color: alpha(#111318, 0.90);
+  color: #F5F6F8;
+  border: 1px solid #2B3140;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-family: monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Security Dialogs (External-Link Confirm & Blocked-Link) ===== */
+.npdf-dialog {
+  background-color: @npdf_surface_elevated;
+  color: @npdf_text_primary;
+  border: 1px solid @npdf_page_border;
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+
+.npdf-dark .npdf-dialog {
+  background-color: @npdf_dark_surface;
+  color: @npdf_dark_text_primary;
+  border-color: @npdf_dark_page_border;
+}
+
+.npdf-dialog-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.npdf-dialog-body {
+  font-size: 13px;
+  color: @npdf_text_secondary;
+}
+
+.npdf-dark .npdf-dialog-body {
+  color: @npdf_dark_text_secondary;
+}
+
+.npdf-url-box {
+  background-color: @npdf_surface;
+  border: 1px solid @npdf_border_subtle;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: monospace;
+  font-size: 11.5px;
+  color: @npdf_text_primary;
+}
+
+.npdf-dark .npdf-url-box {
+  background-color: @npdf_dark_bg;
+  border-color: @npdf_dark_page_border;
+  color: @npdf_dark_text_primary;
+}
+
+.npdf-badge-danger {
+  color: @npdf_danger;
+  background-color: alpha(@npdf_danger, 0.12);
+  border: 1px solid alpha(@npdf_danger, 0.35);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.npdf-dark .npdf-badge-danger {
+  color: @npdf_dark_danger;
+  background-color: alpha(@npdf_dark_danger, 0.14);
+  border-color: alpha(@npdf_dark_danger, 0.35);
+}
+
+button.npdf-btn:focus-visible {
+  outline: 2px solid @npdf_accent;
+  outline-offset: 2px;
+}
+
+.npdf-dark button.npdf-btn:focus-visible {
+  outline-color: @npdf_dark_accent;
+}
+
+/* ===== Slim Overlay Scrollbars ===== */
+scrollbar.overlay-indicator slider {
+  min-width: 6px;
+  min-height: 36px;
+  border-radius: 3px;
+  background-color: alpha(#111318, 0.28);
+}
+
+scrollbar.overlay-indicator:hover slider {
+  min-width: 10px;
+  background-color: alpha(#111318, 0.48);
+}
+
+.npdf-dark scrollbar.overlay-indicator slider {
+  background-color: alpha(#F5F6F8, 0.28);
+}
+
+.npdf-dark scrollbar.overlay-indicator:hover slider {
+  background-color: alpha(#F5F6F8, 0.48);
+}

@@ -1,0 +1,10 @@
+[package]
+name = "npdf-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+npdf-core = { path = "../npdf-core" }
+npdf-pdfium = { path = "../npdf-pdfium" }
+libc = "0.2"

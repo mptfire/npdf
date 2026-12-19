@@ -1,0 +1,9 @@
+[package]
+name = "npdf-pdfium"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+npdf-core = { path = "../npdf-core" }
+pdfium-render = "0.8"

@@ -1,0 +1,9 @@
+# cargo-audit configuration (npdf)
+[advisories]
+ignore = [
+  # RUSTSEC-2026-0543: chrono is unmaintained (NOT a vulnerability).
+  # Dependency chain: npdf -> npdf-pdfium -> pdfium-render -> chrono (unconditional).
+  # pdfium-render cannot drop chrono via features. Reviewed 2026-12-19;
+  # re-check when pdfium-render removes the dependency or chrono gets a successor.
+  "RUSTSEC-2026-0543",
+]

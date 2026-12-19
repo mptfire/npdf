@@ -1,0 +1,300 @@
+{
+  "brand": "npdf (NostrPDF)",
+  "version": "0.1.0",
+  "primary": {
+    "obsidian_ink": {
+      "name": "Obsidian Ink",
+      "hex": "#111318",
+      "rgb": [
+        17,
+        19,
+        24
+      ],
+      "rgb_css": "rgb(17, 19, 24)",
+      "role": "Primary brand dark surface, app icon tile, light-mode ink"
+    },
+    "paper_white": {
+      "name": "Paper White",
+      "hex": "#F5F6F8",
+      "rgb": [
+        245,
+        246,
+        248
+      ],
+      "rgb_css": "rgb(245, 246, 248)",
+      "role": "Primary light mark, dark-mode wordmark, light surface"
+    }
+  },
+  "secondary": {
+    "slate_rim": {
+      "name": "Slate Rim",
+      "hex": "#2B3140",
+      "rgb": [
+        43,
+        49,
+        64
+      ],
+      "rgb_css": "rgb(43, 49, 64)",
+      "role": "Hairline borders on dark surfaces, icon rim, avatar ring"
+    },
+    "slate_muted": {
+      "name": "Slate Muted",
+      "hex": "#555E6F",
+      "rgb": [
+        85,
+        94,
+        111
+      ],
+      "rgb_css": "rgb(85, 94, 111)",
+      "role": "Secondary copy on light backgrounds (6.5:1 on #FFFFFF)"
+    },
+    "mist_muted": {
+      "name": "Mist Muted",
+      "hex": "#9AA3B5",
+      "rgb": [
+        154,
+        163,
+        181
+      ],
+      "rgb_css": "rgb(154, 163, 181)",
+      "role": "Secondary copy on dark backgrounds (7.4:1 on #111318)"
+    }
+  },
+  "accent": {
+    "signal_violet": {
+      "name": "Signal Violet",
+      "hex": "#7C5CFF",
+      "rgb": [
+        124,
+        92,
+        255
+      ],
+      "rgb_css": "rgb(124, 92, 255)",
+      "role": "Primary brand accent on dark surfaces (folded corner, focus ring)"
+    },
+    "deep_violet": {
+      "name": "Deep Violet",
+      "hex": "#5B3CE6",
+      "rgb": [
+        91,
+        60,
+        230
+      ],
+      "rgb_css": "rgb(91, 60, 230)",
+      "role": "High-contrast accent on light surfaces (7.3:1 on #FFFFFF, WCAG AAA)"
+    },
+    "violet_soft": {
+      "name": "Violet Soft",
+      "hex": "#ECE9FE",
+      "rgb": [
+        236,
+        233,
+        254
+      ],
+      "rgb_css": "rgb(236, 233, 254)",
+      "role": "Light-mode active row wash and subtle pill surface"
+    },
+    "violet_tint": {
+      "name": "Violet Tint",
+      "hex": "#A792FF",
+      "rgb": [
+        167,
+        146,
+        255
+      ],
+      "rgb_css": "rgb(167, 146, 255)",
+      "role": "Highlighted inline links and code tags on dark surfaces"
+    }
+  },
+  "semantic": {
+    "danger_light": {
+      "name": "Crimson Alert",
+      "hex": "#B42318",
+      "rgb": [
+        180,
+        35,
+        24
+      ],
+      "rgb_css": "rgb(180, 35, 24)",
+      "role": "Blocked-link warnings on light surfaces (S-02)"
+    },
+    "danger_dark": {
+      "name": "Coral Alert",
+      "hex": "#F97066",
+      "rgb": [
+        249,
+        112,
+        102
+      ],
+      "rgb_css": "rgb(249, 112, 102)",
+      "role": "Blocked-link warnings on dark surfaces (S-02)"
+    },
+    "warn_light": {
+      "name": "Amber Caution",
+      "hex": "#B54708",
+      "rgb": [
+        181,
+        71,
+        8
+      ],
+      "rgb_css": "rgb(181, 71, 8)",
+      "role": "External action caution on light surfaces"
+    },
+    "warn_dark": {
+      "name": "Gold Caution",
+      "hex": "#FDB022",
+      "rgb": [
+        253,
+        176,
+        34
+      ],
+      "rgb_css": "rgb(253, 176, 34)",
+      "role": "External action caution on dark surfaces"
+    }
+  },
+  "neutral_scale": {
+    "50": {
+      "name": "Neutral 50",
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "rgb_css": "rgb(255, 255, 255)",
+      "role": "Pure white page canvas"
+    },
+    "100": {
+      "name": "Neutral 100",
+      "hex": "#F5F6F8",
+      "rgb": [
+        245,
+        246,
+        248
+      ],
+      "rgb_css": "rgb(245, 246, 248)",
+      "role": "Light surface / sidebar / mark"
+    },
+    "200": {
+      "name": "Neutral 200",
+      "hex": "#E8EBF0",
+      "rgb": [
+        232,
+        235,
+        240
+      ],
+      "rgb_css": "rgb(232, 235, 240)",
+      "role": "Light viewport surround"
+    },
+    "300": {
+      "name": "Neutral 300",
+      "hex": "#D8DCE3",
+      "rgb": [
+        216,
+        220,
+        227
+      ],
+      "rgb_css": "rgb(216, 220, 227)",
+      "role": "Light subtle divider"
+    },
+    "400": {
+      "name": "Neutral 400",
+      "hex": "#BFC6D2",
+      "rgb": [
+        191,
+        198,
+        210
+      ],
+      "rgb_css": "rgb(191, 198, 210)",
+      "role": "Light dashed placeholder border"
+    },
+    "500": {
+      "name": "Neutral 500",
+      "hex": "#7B8497",
+      "rgb": [
+        123,
+        132,
+        151
+      ],
+      "rgb_css": "rgb(123, 132, 151)",
+      "role": "Muted captions / page numbers"
+    },
+    "600": {
+      "name": "Neutral 600",
+      "hex": "#555E6F",
+      "rgb": [
+        85,
+        94,
+        111
+      ],
+      "rgb_css": "rgb(85, 94, 111)",
+      "role": "Light secondary text"
+    },
+    "700": {
+      "name": "Neutral 700",
+      "hex": "#2B3140",
+      "rgb": [
+        43,
+        49,
+        64
+      ],
+      "rgb_css": "rgb(43, 49, 64)",
+      "role": "Dark border / hairline rim"
+    },
+    "800": {
+      "name": "Neutral 800",
+      "hex": "#161922",
+      "rgb": [
+        22,
+        25,
+        34
+      ],
+      "rgb_css": "rgb(22, 25, 34)",
+      "role": "Dark elevated surface / dialog"
+    },
+    "900": {
+      "name": "Neutral 900",
+      "hex": "#111318",
+      "rgb": [
+        17,
+        19,
+        24
+      ],
+      "rgb_css": "rgb(17, 19, 24)",
+      "role": "Primary obsidian dark"
+    },
+    "950": {
+      "name": "Neutral 950",
+      "hex": "#0D1015",
+      "rgb": [
+        13,
+        16,
+        21
+      ],
+      "rgb_css": "rgb(13, 16, 21)",
+      "role": "Dark viewport surround"
+    }
+  },
+  "themes": {
+    "light": {
+      "bg": "#E8EBF0",
+      "surface": "#F5F6F8",
+      "page_canvas": "#FFFFFF",
+      "border": "#D0D5DE",
+      "text_primary": "#111318",
+      "text_muted": "#555E6F",
+      "accent": "#5B3CE6",
+      "danger": "#B42318"
+    },
+    "dark": {
+      "bg": "#0D1015",
+      "surface": "#161922",
+      "page_canvas": "#14171E",
+      "border": "#2B3140",
+      "text_primary": "#F5F6F8",
+      "text_muted": "#9AA3B5",
+      "accent": "#7C5CFF",
+      "danger": "#F97066"
+    }
+  }
+}

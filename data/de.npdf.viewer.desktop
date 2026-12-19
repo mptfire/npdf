@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=npdf
+GenericName=PDF Viewer
+Comment=Fast, private, keyboard-first PDF viewer
+Exec=npdf %f
+TryExec=npdf
+Icon=de.npdf.viewer
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/pdf;
+StartupNotify=true

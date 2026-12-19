@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.npdf.viewer</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>npdf</name>
+  <summary>Fast, private, keyboard-first PDF viewer</summary>
+  <description>
+    <p>
+      npdf (NostrPDF) is a lightweight PDF viewer for Linux written in Rust,
+      rendered with PDFium and GTK 4.
+    </p>
+    <ul>
+      <li>Continuous and single-page view, zoom, page jump</li>
+      <li>Outline sidebar, links, back/forward history, position restore</li>
+      <li>Text search with highlights, selection and copy</li>
+      <li>Dark invert, rotation, encrypted PDFs, drag and drop, reload on change</li>
+      <li>Keyboard-first with a small memory footprint</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">de.npdf.viewer.desktop</launchable>
+  <developer id="mptfire.de">
+    <name>mptfire (Steve)</name>
+  </developer>
+  <url type="homepage">https://npdf.stevehodl.de/</url>
+  <url type="vcs-browser">https://github.com/mptfire/npdf</url>
+  <url type="bugtracker">https://github.com/mptfire/npdf/issues</url>
+  <releases>
+    <release version="0.1.0" date="2026-12-18">
+      <description>
+        <p>First public milestone bundle (v1 desktop).</p>
+      </description>
+    </release>
+  </releases>
+</component>

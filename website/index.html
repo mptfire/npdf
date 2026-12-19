@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>npdf — lightweight PDF viewer</title>
+  <meta name="description" content="npdf (NostrPDF) is a fast, private, keyboard-first PDF viewer for Linux written in Rust with GTK 4 and non-V8 PDFium in a Landlock/seccomp sandbox. MIT licensed.">
+
+  <!-- Open Graph & Social Meta (relative asset path per deploy spec) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://npdf.stevehodl.de">
+  <meta property="og:title" content="npdf — lightweight PDF viewer">
+  <meta property="og:description" content="A fast, private PDF reader — in your pocket, on your relays, on your terms. Written in Rust (GTK 4 + sandboxed PDFium), MIT licensed.">
+  <meta property="og:image" content="brand/og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="npdf — lightweight PDF viewer">
+  <meta name="twitter:description" content="Opens a 500-page PDF in under 100 ms with ~47 MB idle RAM. Rust, GTK 4, sandboxed non-V8 PDFium, MIT.">
+  <meta name="twitter:image" content="brand/og.png">
+
+  <!-- Favicons (relative paths) -->
+  <link rel="icon" type="image/svg+xml" href="brand/npdf-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <input type="checkbox" id="theme-switch" class="theme-checkbox" aria-label="Toggle light and dark theme">
+
+  <div class="page-shell">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="#top" aria-label="npdf home">
+          <img class="logo-light" src="brand/npdf-lockup.svg" width="101" height="36" alt="npdf">
+          <img class="logo-dark" src="brand/npdf-lockup-dark.svg" width="101" height="36" alt="npdf">
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#keys">Keys</a>
+          <a href="#screens">Screenshots</a>
+          <a href="#install">Install</a>
+          <a href="#roadmap">Roadmap</a>
+          <label for="theme-switch" class="theme-toggle" title="Switch light or dark theme">Invert theme</label>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 1. Hero -->
+      <section id="top" class="hero">
+        <div class="container">
+          <div class="hero-lockup">
+            <img class="logo-light" src="brand/npdf-lockup-nostrpdf.svg" width="137" height="56" alt="npdf — NostrPDF">
+            <img class="logo-dark" src="brand/npdf-lockup-nostrpdf-dark.svg" width="137" height="56" alt="npdf — NostrPDF">
+          </div>
+
+          <h1>A fast, private PDF reader — in your pocket, on your relays, on your terms.</h1>
+
+          <p class="hero-lead">
+            <strong>npdf</strong> (NostrPDF) is a lightweight, keyboard-first PDF viewer for Linux written in Rust
+            with GTK 4 and non-V8 PDFium isolated in a Landlock + seccomp worker process. No telemetry,
+            no JavaScript runtime, no persistent toolbar clutter — just fast document rendering under the MIT license.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Download v0.1.0</a>
+            <a class="btn btn-secondary" href="https://github.com/mptfire/npdf">Read the code</a>
+          </div>
+
+          <div class="badge-row" aria-label="Project technology badges">
+            <img src="brand/badges/badge-mit.svg" width="56" height="26" alt="MIT license">
+            <img src="brand/badges/badge-rust.svg" width="126" height="26" alt="made with Rust">
+            <img src="brand/badges/badge-pdfium.svg" width="79" height="26" alt="PDFium">
+            <img src="brand/badges/badge-nostr.svg" width="67" height="26" alt="Nostr">
+            <img src="brand/badges/badge-gtk4.svg" width="63" height="26" alt="GTK4">
+          </div>
+
+          <div class="hero-stats" aria-label="Measured performance facts">
+            <div class="stat">
+              <div class="stat-val">&lt; 100 ms</div>
+              <div class="stat-lbl">Cold open on a 500-page PDF</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val">~47 MB</div>
+              <div class="stat-lbl">Measured idle RAM (500-page doc)</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val">Sandboxed</div>
+              <div class="stat-lbl">Landlock + seccomp PDFium worker</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val">MIT</div>
+              <div class="stat-lbl">0 network crates · non-V8 PDFium</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Feature Grid (6) -->
+      <section id="features" class="section">
+        <div class="container">
+          <p class="section-kicker">Architecture</p>
+          <h2>Built for speed, privacy, and keyboard flow</h2>
+          <p class="section-intro">
+            Every design choice keeps memory flat, isolates untrusted PDF parsing, and keeps your hands on the keyboard.
+          </p>
+
+          <div class="feature-grid">
+            <article class="card">
+              <h3>~47 MB idle on a 500-page doc</h3>
+              <p>
+                Bounded viewport caching renders only visible pages and immediate neighbours, avoiding
+                the multi-hundred-megabyte bloat of browser-based PDF viewers.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Sub-100 ms document open</h3>
+              <p>
+                Open files via CLI argument, drag-and-drop onto the window, or pipe via
+                <span class="mono">stdin</span> (<span class="mono">cat doc.pdf | npdf -</span>)
+                with near-instant first-page paint.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Non-V8 PDFium rendering</h3>
+              <p>
+                Accurate vector, font, and layout fidelity powered by PDFium built without V8 — PDF JavaScript
+                execution is compiled out entirely.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Keyboard-first navigation</h3>
+              <p>
+                Jump directly with <kbd>g N</kbd>, fit with <kbd>w</kbd>/<kbd>p</kbd>/<kbd>1</kbd>,
+                zoom with <kbd>Ctrl</kbd>+<kbd>+</kbd>/<kbd>-</kbd>, switch single-page view with <kbd>s</kbd>,
+                toggle the TOC sidebar with <kbd>t</kbd>, and invert pages with <kbd>i</kbd>.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Sandboxed PDFium worker (Landlock + seccomp)</h3>
+              <p>
+                Untrusted PDFs are parsed in an isolated out-of-process worker restricted with Landlock
+                and seccomp (<span class="mono">NoNewPrivs</span>), alongside zero network crates and
+                plain-<span class="mono">http(s)</span> link confirmation.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>MIT licensed open source</h3>
+              <p>
+                Clean Rust workspace (<span class="mono">npdf</span> + <span class="mono">npdf-core</span>),
+                minimal GTK 4 chrome, zero telemetry, and transparent security documentation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Keyboard Cheat-Sheet Table (Verified against crates/npdf/src/main.rs) -->
+      <section id="keys" class="section">
+        <div class="container">
+          <p class="section-kicker">Controls</p>
+          <h2>Keyboard cheat-sheet</h2>
+          <p class="section-intro">
+            Default desktop keybindings. Open documents via CLI argument (<span class="mono">npdf file.pdf</span>),
+            <span class="mono">stdin</span> (<span class="mono">npdf -</span>), or drag-and-drop; close the window
+            using your window manager.
+          </p>
+
+          <div class="table-wrap">
+            <table class="keys-table">
+              <thead>
+                <tr>
+                  <th scope="col">Key</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Group</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><kbd>j</kbd> / <kbd>k</kbd> or <kbd>Down</kbd> / <kbd>Up</kbd></td>
+                  <td>Scroll down / up smoothly (or step page in single-page mode)</td>
+                  <td>Navigation</td>
+                </tr>
+                <tr>
+                  <td><kbd>Space</kbd> / <kbd>Shift+Space</kbd> or <kbd>PgDn</kbd> / <kbd>PgUp</kbd></td>
+                  <td>Next / previous page or screenful</td>
+                  <td>Navigation</td>
+                </tr>
+                <tr>
+                  <td><kbd>g N</kbd> <kbd>Enter</kbd></td>
+                  <td>Jump directly to page number <em>N</em></td>
+                  <td>Navigation</td>
+                </tr>
+                <tr>
+                  <td><kbd>Home</kbd> / <kbd>End</kbd></td>
+                  <td>Jump to first / last page</td>
+                  <td>Navigation</td>
+                </tr>
+                <tr>
+                  <td><kbd>w</kbd></td>
+                  <td>Fit page to viewport width</td>
+                  <td>Zoom</td>
+                </tr>
+                <tr>
+                  <td><kbd>p</kbd></td>
+                  <td>Fit whole page inside viewport</td>
+                  <td>Zoom</td>
+                </tr>
+                <tr>
+                  <td><kbd>1</kbd></td>
+                  <td>Reset zoom to actual size (100%)</td>
+                  <td>Zoom</td>
+                </tr>
+                <tr>
+                  <td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd></td>
+                  <td>Zoom in / zoom out (also <kbd>Ctrl</kbd>+<kbd>=</kbd> and keypad <kbd>+</kbd>/<kbd>-</kbd>)</td>
+                  <td>Zoom</td>
+                </tr>
+                <tr>
+                  <td><kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+                  <td>Fit page to viewport width</td>
+                  <td>Zoom</td>
+                </tr>
+                <tr>
+                  <td><kbd>s</kbd></td>
+                  <td>Toggle single-page vs. continuous scroll mode</td>
+                  <td>View</td>
+                </tr>
+                <tr>
+                  <td><kbd>t</kbd></td>
+                  <td>Toggle 270 px table-of-contents (TOC) sidebar</td>
+                  <td>View</td>
+                </tr>
+                <tr>
+                  <td><kbd>i</kbd></td>
+                  <td>Toggle dark-invert page rendering</td>
+                  <td>View</td>
+                </tr>
+                <tr>
+                  <td><kbd>r</kbd> / <kbd>R</kbd></td>
+                  <td>Rotate document 90 degrees clockwise / counter-clockwise</td>
+                  <td>View</td>
+                </tr>
+                <tr>
+                  <td><kbd>Ctrl+F</kbd> or <kbd>/</kbd>, then <kbd>n</kbd> / <kbd>N</kbd></td>
+                  <td>Search text in document; jump to next / previous match</td>
+                  <td>Search</td>
+                </tr>
+                <tr>
+                  <td><kbd>Ctrl+C</kbd></td>
+                  <td>Copy selected text to clipboard (explicit user action only)</td>
+                  <td>Text</td>
+                </tr>
+                <tr>
+                  <td><kbd>[</kbd> / <kbd>]</kbd> or <kbd>Alt+Left</kbd> / <kbd>Alt+Right</kbd></td>
+                  <td>Back / forward through visited pages</td>
+                  <td>Navigation</td>
+                </tr>
+                <tr>
+                  <td><kbd>Esc</kbd></td>
+                  <td>Cancel jump/search bar or dismiss link confirmation dialog</td>
+                  <td>Dialogs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Screenshots (Light + Dark) -->
+      <section id="screens" class="section">
+        <div class="container">
+          <p class="section-kicker">Interface</p>
+          <h2>Minimal GTK 4 chrome, light and dark</h2>
+          <p class="section-intro">
+            The window keeps persistent chrome out of the way so page typography fills the viewport.
+          </p>
+
+          <div class="screens-grid">
+            <figure class="screen-fig">
+              <img src="screens/npdf-light.png" width="1280" height="800" alt="npdf light mode showing continuous PDF view with 270 px table of contents sidebar open and 12 px page gap">
+              <figcaption><strong>Light mode</strong> — Continuous view with 270 px TOC sidebar and crisp 12 px page gap.</figcaption>
+            </figure>
+
+            <figure class="screen-fig">
+              <img src="screens/npdf-dark.png" width="1280" height="800" alt="npdf dark-invert mode showing obsidian matte background, dark table of contents sidebar, and low-glare inverted PDF page">
+              <figcaption><strong>Dark-invert mode (<kbd>i</kbd>)</strong> — Low-glare slate polarity for late-night reading.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Install Section -->
+      <section id="install" class="section">
+        <div class="container">
+          <p class="section-kicker">Install</p>
+          <h2>Get npdf v0.1.0</h2>
+          <p class="section-intro">
+            Source builds are ready for Linux; signed Fedora COPR and Flatpak packages follow once binary pinning completes.
+          </p>
+
+          <div class="install-grid">
+            <article class="install-card">
+              <div class="install-head">
+                <h3>Build from source (Linux)</h3>
+                <span class="pill">Available</span>
+              </div>
+              <p>Requires Rust toolchain, GTK 4 development headers, and non-V8 <span class="mono">libpdfium</span>.</p>
+              <pre class="cmd">git clone https://github.com/mptfire/npdf.git
+cd npdf
+cargo build --release
+./target/release/npdf document.pdf</pre>
+              <a class="inline-link" href="https://github.com/mptfire/npdf/releases">GitHub Releases (v0.1.0)</a>
+            </article>
+
+            <article class="install-card">
+              <div class="install-head">
+                <h3>Fedora COPR / RPM</h3>
+                <span class="pill pill-muted">Packaging</span>
+              </div>
+              <p>Offline-vendored RPM package via Fedora COPR (tracked under packaging item S-08).</p>
+              <pre class="cmd"># TODO: enable COPR repo once published
+sudo dnf copr enable mptfire/npdf
+sudo dnf install npdf</pre>
+            </article>
+
+            <article class="install-card">
+              <div class="install-head">
+                <h3>Flatpak</h3>
+                <span class="pill pill-muted">Packaging</span>
+              </div>
+              <p>Desktop bundle with pinned non-V8 PDFium SHA-256 (tracked under packaging item S-07).</p>
+              <pre class="cmd"># TODO: install once Flathub / bundle is live
+flatpak install de.npdf.viewer
+flatpak run de.npdf.viewer</pre>
+            </article>
+
+            <article class="install-card">
+              <div class="install-head">
+                <h3>Android (Zapstore)</h3>
+                <span class="pill pill-muted">Planned · M6</span>
+              </div>
+              <p>
+                Sandboxed WebView reader powered by <span class="mono">pdf.js</span> inside an
+                <span class="mono">isolatedProcess</span> service, distributed via Zapstore.
+              </p>
+            </article>
+
+            <article class="install-card">
+              <div class="install-head">
+                <h3>iOS</h3>
+                <span class="pill pill-muted">Planned · M7</span>
+              </div>
+              <p>
+                Native iOS document reader backed by Apple <span class="mono">PDFKit</span> with
+                minimal chrome and offline-first privacy defaults.
+              </p>
+            </article>
+
+            <article class="install-card">
+              <div class="install-head">
+                <h3>Napp / Napplet</h3>
+                <span class="pill pill-muted">Planned · M8</span>
+              </div>
+              <p>
+                Nostr-native document viewer integration targeting <span class="mono">verdana</span> first
+                and advancing toward <span class="mono">NIP-5D</span> (<span class="mono">5129</span>) on
+                <span class="mono">napplet.run</span>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Roadmap Strip (Real M0-M8 Milestones) -->
+      <section id="roadmap" class="section">
+        <div class="container">
+          <p class="section-kicker">Roadmap</p>
+          <h2>Milestones M0 through M8</h2>
+          <p class="section-intro">
+            Desktop Linux v1 (M0–M5, including the Landlock + seccomp PDFium worker) is complete; mobile and Napp tracks follow next.
+          </p>
+
+          <ol class="roadmap-list">
+            <li class="roadmap-item">
+              <span class="rm-tick rm-done">M0 ✓</span>
+              <div class="rm-text">
+                <strong>Spike</strong>
+                <span>Verified non-V8 PDFium latency (&lt;100 ms open) and ~47 MB idle RAM on 500-page PDFs.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="rm-tick rm-done">M1 ✓</span>
+              <div class="rm-text">
+                <strong>Core view</strong>
+                <span>GTK 4 continuous &amp; single-page canvas, zoom controls, dark-invert, stdin &amp; drag-drop open.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="rm-tick rm-done">M2 ✓</span>
+              <div class="rm-text">
+                <strong>Navigation</strong>
+                <span>270 px TOC sidebar, direct page jump (<span class="mono">g N</span>), outline &amp; guarded link handling.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="rm-tick rm-done">M3 ✓</span>
+              <div class="rm-text">
+                <strong>Text</strong>
+                <span>Text selection, explicit clipboard copy (<span class="mono">Ctrl+C</span>), and in-document search (<span class="mono">/</span>).</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="rm-tick rm-done">M4 ✓</span>
+              <div class="rm-text">
+                <strong>Polish</strong>
+                <span>Security audit fixes, Landlock + seccomp PDFium worker (S-04), rotation, and GUI spec.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="rm-tick rm-done">M5 ✓</span>
+              <div class="rm-text">
+                <strong>Packaging &amp; public release</strong>
+                <span>AppStream/desktop icons, Flatpak &amp; RPM specs, brand kit, and MIT public release rehearsal.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="rm-tick rm-next">M6 ○</span>
+              <div class="rm-text">
+                <strong>Android</strong>
+                <span><span class="mono">pdf.js</span> in a sandboxed WebView (<span class="mono">isolatedProcess</span>), distributed on Zapstore.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="rm-tick rm-next">M7 ○</span>
+              <div class="rm-text">
+                <strong>iOS</strong>
+                <span>Native reader built on <span class="mono">PDFKit</span> with minimal chrome and offline defaults.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="rm-tick rm-next">M8 ○</span>
+              <div class="rm-text">
+                <strong>Napp / Napplet</strong>
+                <span><span class="mono">verdana</span>-first Nostr document viewer leading to <span class="mono">NIP-5D</span> (<span class="mono">5129</span>).</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3>npdf (NostrPDF)</h3>
+            <p>
+              Fast, private, keyboard-first PDF viewer written in Rust (GTK 4 + sandboxed non-V8 PDFium).
+              Released under the <strong>MIT License</strong>.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Repositories</h3>
+            <ul>
+              <li><a href="https://github.com/mptfire/npdf">GitHub — mptfire/npdf</a></li>
+              <li><span class="mono">ngit: nostr://npub1zsyt45zfh2u28zuhvp66lljp8s6jrwlw7ckvfn34255e7jt37t9qx0xwsm/npdf</span></li>
+              <li><a href="https://github.com/mptfire/npdf/blob/main/SECURITY.md">Security Policy (SECURITY.md)</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Nostr &amp; Contact</h3>
+            <ul>
+              <li><span class="mono">npub: npub1zsyt45zfh2u28zuhvp66lljp8s6jrwlw7ckvfn34255e7jt37t9qx0xwsm</span></li>
+              <li><a href="https://npdf.stevehodl.de">https://npdf.stevehodl.de</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>npdf v0.1.0 · MIT License · App ID: de.npdf.viewer</span>
+          <span>Static HTML + CSS · Zero JavaScript · Zero trackers · Zero external fonts</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

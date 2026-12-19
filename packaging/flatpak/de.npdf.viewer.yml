@@ -1,0 +1,51 @@
+# Draft Flatpak manifest for npdf (M5 rehearsal — NOT yet built/published).
+# Build: flatpak-builder --force-clean build-dir packaging/flatpak/de.npdf.viewer.yml
+app-id: de.npdf.viewer
+runtime: org.gnome.Platform
+runtime-version: "48"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: npdf
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=home:ro
+  - --env=NPDF_PDFIUM_LIB=/app/lib/libpdfium.so
+modules:
+  - name: pdfium
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 lib/libpdfium.so /app/lib/libpdfium.so
+    sources:
+      - type: archive
+        url: https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8206/pdfium-linux-x64.tgz
+        sha256: d9a0530e58ba813240eb699ad47c1c699e4dd6f967941b4a76ca1e9e61f38d89
+        only-arches:
+          - x86_64
+  - name: npdf
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --offline
+      - install -Dm755 target/release/npdf /app/bin/npdf
+      - install -Dm644 data/de.npdf.viewer.desktop /app/share/applications/de.npdf.viewer.desktop
+      - install -Dm644 data/de.npdf.viewer.metainfo.xml /app/share/metainfo/de.npdf.viewer.metainfo.xml
+      - install -Dm644 assets/icons/hicolor/scalable/apps/de.npdf.viewer.svg /app/share/icons/hicolor/scalable/apps/de.npdf.viewer.svg
+      - install -Dm644 assets/icons/hicolor/symbolic/apps/de.npdf.viewer-symbolic.svg /app/share/icons/hicolor/symbolic/apps/de.npdf.viewer-symbolic.svg
+      - install -Dm644 assets/icons/hicolor/16x16/apps/de.npdf.viewer.png /app/share/icons/hicolor/16x16/apps/de.npdf.viewer.png
+      - install -Dm644 assets/icons/hicolor/24x24/apps/de.npdf.viewer.png /app/share/icons/hicolor/24x24/apps/de.npdf.viewer.png
+      - install -Dm644 assets/icons/hicolor/32x32/apps/de.npdf.viewer.png /app/share/icons/hicolor/32x32/apps/de.npdf.viewer.png
+      - install -Dm644 assets/icons/hicolor/48x48/apps/de.npdf.viewer.png /app/share/icons/hicolor/48x48/apps/de.npdf.viewer.png
+      - install -Dm644 assets/icons/hicolor/64x64/apps/de.npdf.viewer.png /app/share/icons/hicolor/64x64/apps/de.npdf.viewer.png
+      - install -Dm644 assets/icons/hicolor/128x128/apps/de.npdf.viewer.png /app/share/icons/hicolor/128x128/apps/de.npdf.viewer.png
+      - install -Dm644 assets/icons/hicolor/256x256/apps/de.npdf.viewer.png /app/share/icons/hicolor/256x256/apps/de.npdf.viewer.png
+      - install -Dm644 assets/icons/hicolor/512x512/apps/de.npdf.viewer.png /app/share/icons/hicolor/512x512/apps/de.npdf.viewer.png
+    sources:
+      # T6: generate cargo-sources.json from Cargo.lock at build time with
+      #   flatpak-cargo-generator.py Cargo.lock -o packaging/flatpak/cargo-sources.json
+      # and list it here (the manifest builds with --offline):
+      # - cargo-sources.json
+      - type: dir
+        path: ../..
